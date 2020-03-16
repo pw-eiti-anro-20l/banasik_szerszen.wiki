@@ -1,6 +1,6 @@
 Instrukcja uruchomienia\
 sklonować pliki do katalogu catkin_ws/src\
-otworzyć terminal i wpisać:\
+otworzyć terminal i wpisać:
 >cd ~/catkin_ws\
 >catkin_make\
 >surce devel/setup.bash\
