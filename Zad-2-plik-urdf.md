@@ -14,7 +14,7 @@ Model robota dostosuje sie do dowolnych wartosci tych parametrow. \
 `...` \
 `  </link>` \
 Link podstawowy ma charakterystyczny model by podstawa manipulatora byla widoczna. \
-`<link name="link0.5">` /
+`<link name="link0.5">` \
 `...` \
 `  </link>` \
 Pomiedzy podstawowymi linkami tj base, 1 ,2 ,3 wprowadzono linki posrednie. Dzieki nim wizualny model pozostaje ciagly przy dowolnych kombinacjach parametrow dh. \
