@@ -26,14 +26,14 @@ Odpowiadaja one naturalnemu sposobowi rysowania robota na podstawie parametrow d
 `    <axis xyz="1 0 0"/>` \
 `    <origin xyz="${a1} 0 0" rpy="${alpha1} 0 0"/>` \
 `  </joint>` \
-By przejsc np. z linka 1 do linka 2 najpierw przesuwamy os linjka 1 o a1 wzdluz x i obracamy wokol x o alfa1. \
+By przejsc np. z linka1 do linka2 najpierw przesuwamy os linjka1 o a1 wzdluz x i obracamy wokol x o alpha1. \
 `  <joint name="joint2" type="continuous">` \
 `    <parent link="link1.5"/>` \
 `    <child link="link2"/>` \
 `    <axis xyz="0 0 1"/>` \
 `    <origin xyz="0 0 ${d2}" rpy="0 0 ${tetha2}"/>` \
 `  </joint>` \
-Nastepnie przesuwamy wzdluz nowej osi z o d2 i obracamy wokol nowej osi z o teta2. \
+Nastepnie przesuwamy wzdluz nowej osi z o d2 i obracamy wokol nowej osi z o tetha2. \
 W przypadku modelu z ruchomymi stawami zgdodnie z konwencja parametry alfa traktujemy jako stale a teta jako zmienne zwiazane z obrotem stawu. \
 `  <material name="blue">` \
 `    <color rgba="0 0 1 1"/>` \
