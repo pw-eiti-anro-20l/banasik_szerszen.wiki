@@ -7,6 +7,15 @@ Plik urdf korzysta z rozszerzenia .xacro by byc bardzej czytelnym i by moc odnos
 Na poczatku pliku pojawiaja sie stale. Maja one tylko znaczenie estetyczne i odpowiadaja za wyglad modelu, nie za jego parametry. \
 `  <xacro:property name="yaml_file" value="$(find zad2)/param.yaml" />` \
 `  <xacro:property name="param" value="${load_yaml(yaml_file)}"/>` \
-` ` \
 `  <xacro:property name="teta1" value="${param['teta1']}" />` \
 Parametry w notacji dh sa zczytywane z pliku .yaml. Jako ze robot ma 3 stawy parametrow tych jest 12. \
+Model robota dostosuje sie do dowolnych wartosci tych parametrow. \
+`  <link name="base_link">` \
+`    <visual>` \
+`      <geometry>` \
+`        <cylinder radius="${baseRadius}" length="${baseLength}"/>` \
+`      </geometry>` \
+`      <material name="blue"/>` \
+`    </visual>` \
+`  </link>` \
+Link podstawowy ma charakterystyczny model by podstawa manipulatora byla widoczna. \
