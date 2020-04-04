@@ -42,4 +42,5 @@ Calosc robota stworzona jest z niebieskiego materialu. Charakteryzuje sie on tyl
 `  <material name="red">` \
 `    <color rgba="1 0 0 1"/>` \
 `  </material>` \
-Koncowka robocza dla rozroznienia jest w kolorze czerwonym.
+Koncowka robocza dla rozroznienia jest w kolorze czerwonym. \
+Projekt zawiera 2 pliki urdf. Roznia sie one tym ze jeden z nich ma wszystkie stawy zablokowane a drugi ma 3 swtawy ruchome.
