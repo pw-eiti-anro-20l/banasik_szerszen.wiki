@@ -5,4 +5,5 @@ Oba launche maja bardzo podobna budowe.\
 `  <arg name="model" default="$(find zad2)/urdf/model.urdf.xacro"/>`\
 `  <arg name="gui" default="true" />`\
 `  <arg name="rvizconfig" default="$(find zad2)/rviz/display.rviz" />`\
-na poczatku definiowane sa parametry
+na poczatku definiowane sa argumenty.\
+model to plik 
