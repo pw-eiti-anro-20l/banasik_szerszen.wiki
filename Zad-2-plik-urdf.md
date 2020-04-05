@@ -41,7 +41,7 @@ Dlugisc, polozenie i obrot dostosowuja sie do parametrow modelu, by stworzyc spo
     <origin xyz="${x1} ${y1} ${z1}" rpy="${roll1} ${pitch1} ${yaw1}"/>
   </joint>
 ```
-Jointy robota obracaja sie wokol osi x i sa ulokowane zgodnie z parametrami rpy oraz xyz.\
+Jointy robota obracaja sie wokol osi z i sa ulokowane zgodnie z parametrami rpy oraz xyz.\
 ```xml
   <material name="blue">
     <color rgba="0 0 1 1"/>
