@@ -6,4 +6,8 @@ Oba launche maja bardzo podobna budowe.\
 `  <arg name="gui" default="true" />`\
 `  <arg name="rvizconfig" default="$(find zad2)/rviz/display.rviz" />`\
 na poczatku definiowane sa argumenty.\
-model to plik 
+Argument model to plik .xacro opisujacy model robota do rviza\
+Flaga gui ustawiona na true oznacza ze wyswietli sie interfejs graficzny joint-state-publishera.\
+Pozwala on na wygodne obracanie stawami.\
+Argument rvizconfig to zapisana konfiguracja programu rviz.\
+Dzieki temu argumentowi model robota pojawi sie od razu w programie, bez potrzeby recznego dodawania.\
