@@ -18,4 +18,4 @@ Tworzony jest parametr dla joint-state-publishera.\
 `  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />`\
 `  <node name="robot_state_publisher" pkg="robot_state_publisher" type="state_publisher" />`\
 `  <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rvizconfig)" required="true" />`\
-Uruchamiane sa 3 nody ktorych wspolprace najlepiej opisuje graf.
+Uruchamiane sa 3 nody ktorych wspolprace najlepiej opisuje graf.![](/home/asd/Desktop/rosgraph.png)
