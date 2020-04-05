@@ -7,7 +7,7 @@ Plik urdf korzysta z rozszerzenia .xacro by byc bardzej czytelnym i by moc odnos
 Na poczatku pliku pojawiaja sie stale. Maja one tylko znaczenie estetyczne i odpowiadaja za wyglad modelu, nie za jego parametry. \
 `  <xacro:property name="yaml_file" value="$(find zad2)/param.yaml" />` \
 `  <xacro:property name="param" value="${load_yaml(yaml_file)}"/>` \
-`  <xacro:property name="tetha1" value="${param['tetha1']}" />` \
+`  <xacro:property name="theta1" value="${param['theta1']}" />` \
 Parametry w notacji dh sa zczytywane z pliku .yaml. Jako ze robot ma 3 stawy parametrow tych jest 12. \
 Model robota dostosuje sie do dowolnych wartosci tych parametrow. \
 `  <link name="base_link">` \
@@ -31,7 +31,7 @@ By przejsc np. z linka1 do linka2 najpierw przesuwamy os linjka1 o a1 wzdluz x i
 `    <parent link="link1.5"/>` \
 `    <child link="link2"/>` \
 `    <axis xyz="0 0 1"/>` \
-`    <origin xyz="0 0 ${d2}" rpy="0 0 ${tetha2}"/>` \
+`    <origin xyz="0 0 ${d2}" rpy="0 0 ${theta2}"/>` \
 `  </joint>` \
 Nastepnie przesuwamy wzdluz nowej osi z o d2 i obracamy wokol nowej osi z o tetha2. \
 W przypadku modelu z ruchomymi stawami zgdodnie z konwencja parametry alfa traktujemy jako stale a teta jako zmienne zwiazane z obrotem stawu. \
