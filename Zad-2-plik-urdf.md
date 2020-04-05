@@ -10,43 +10,38 @@ Na poczatku pliku pojawiaja sie stale. Maja one tylko znaczenie estetyczne i odp
 ```xml
   <xacro:property name="yaml_file" value="$(find zad2)/param.yaml" />
   <xacro:property name="param" value="${load_yaml(yaml_file)}"/>
-  <xacro:property name="theta1" value="${param['theta1']}" />
+  <xacro:property name="roll1" value="${param['roll1']}" />
 ```
-Parametry w notacji dh sa zczytywane z pliku .yaml. Jako ze robot ma 3 stawy parametrow tych jest 12. \
+Parametry w notacji odpowiedniej dla urdf sa zczytywane z pliku .yaml. Jako ze robot ma 3 stawy parametrow tych jest 18. \
 Model robota dostosuje sie do dowolnych wartosci tych parametrow.
 ```xml
   <link name="base_link">`
   ...
   </link>`
 ```
-Link podstawowy ma charakterystyczny model by podstawa manipulatora byla widoczna.
+Link podstawowy ma charakterystyczny model by podstawa manipulatora byla dobrze widoczna.
 ```xml
-<link name="link0.5">
-...
-</link>
+  <link name="link0">
+     <visual>
+      <geometry>
+        <cylinder radius="${LinkRadius}" length="${pow((pow(x1,2)+pow(y1,2)+pow(z1,2)),0.5)}"/>
+      </geometry>
+      <origin xyz="${x1/2} ${y1/2} ${z1/2}" rpy="${-atan2(y1,z1)} ${atan2(x1,z1)} 0"/>
+      <material name="blue"/>
+    </visual>
+  </link>
 ```
-Pomiedzy podstawowymi linkami tj base, 1 ,2 ,3 wprowadzono linki posrednie. Dzieki nim wizualny model pozostaje ciagly przy dowolnych kombinacjach parametrow dh. \
-Wprowadzenie posrednich linkow naturalnie laczylo sie z wprowadzeniem posrednich stawow. \
-Odpowiadaja one naturalnemu sposobowi rysowania robota na podstawie parametrow dh.
+Linki robota reprezentowane sa przez walce.\
+Dlugisc, polozenie i obrot dostosowuja sie do parametrow modelu, by stworzyc spojne ramie manipulatora.\
 ```xml
-  <joint name="joint1.5" type="fixed">
-    <parent link="link1"/>
-    <child link="link1.5"/>
-    <axis xyz="1 0 0"/>
-    <origin xyz="${a1} 0 0" rpy="${alpha1} 0 0"/>
+  <joint name="joint1" type="continuous">
+    <parent link="link0"/>
+    <child link="link1"/>
+    <axis xyz="0 0 1"/>
+    <origin xyz="${x1} ${y1} ${z1}" rpy="${roll1} ${pitch1} ${yaw1}"/>
   </joint>
 ```
-By przejsc np. z linka1 do linka2 najpierw przesuwamy os linjka1 o a1 wzdluz x i obracamy wokol x o alpha1.
-```xml
-  <joint name="joint2" type="continuous">` \
-    <parent link="link1.5"/>` \
-    <child link="link2"/>` \
-    <axis xyz="0 0 1"/>` \
-    <origin xyz="0 0 ${d2}" rpy="0 0 ${theta2}"/>` \
-  </joint>` \
-```
-Nastepnie przesuwamy wzdluz nowej osi z o d2 i obracamy wokol nowej osi z o tetha2. \
-W przypadku modelu z ruchomymi stawami zgdodnie z konwencja parametry alfa traktujemy jako stale a teta jako zmienne zwiazane z obrotem stawu.
+Jointy robota obracaja sie wokol osi x i sa ulokowane zgodnie z parametrami rpy oraz xyz.\
 ```xml
   <material name="blue">
     <color rgba="0 0 1 1"/>
