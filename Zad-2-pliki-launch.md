@@ -1,22 +1,23 @@
-Pakiet zawiera 2 pliki launch\
-Pierwszy o nazwie display.launch odpowiada za wyswietlenie modelu robota z zablokowanymi stawami.\
+Pakiet zawiera trzy pliki launch\
+Pierwszy o nazwie display.launch odpowiada za wyświetlenie modelu robota z zablokowanymi stawami.\
 Drugi - control.launch uruchamia model robota z 3 ruchomymi stawami, kontrolowanymi przez joint-state-publisher.\
-Oba launche maja bardzo podobna budowe.
+Trzeci - dh2rpy.launch odpowiada za proste uruchomienie programu do przeliczania parametrów DH.
+Dwa pierwsze launche mają bardzo podobną budowę.
 ```xml
   <arg name="model" default="$(find zad2)/urdf/model.urdf.xacro"/>
   <arg name="gui" default="true" />
   <arg name="rvizconfig" default="$(find zad2)/rviz/display.rviz" />
 ```
-na poczatku definiowane sa argumenty.\
-Argument model to plik .xacro opisujacy model robota do rviza\
-Flaga gui ustawiona na true oznacza ze wyswietli sie interfejs graficzny joint-state-publishera.\
+Na początku definiowane są argumenty.\
+Argument _model_ to plik .xacro opisujący model robota do rviza\
+Flaga _gui_ ustawiona na true oznacza, że wyświetli się interfejs graficzny joint-state-publisher.\
 Pozwala on na wygodne obracanie stawami.\
-Argument rvizconfig to zapisana konfiguracja programu rviz.\
-Dzieki temu argumentowi model robota pojawi sie od razu w programie, bez potrzeby recznego dodawania.
+Argument _rvizconfig_ to zapisana konfiguracja programu rviz.\
+Dzięki temu argumentowi model robota pojawi się od razu w programie, bez potrzeby ręcznego dodawania.
 ```xml
   <param name="robot_description" command="$(find xacro)/xacro.py $(arg model)" />
 ```
-Plik .xacro jest przetwarzany na parametr zrozumialy dla rviza.
+Plik .xacro jest przetwarzany na parametr zrozumiały dla rviza.
 ```xml
   <param name="use_gui" value="$(arg gui)"/>
 ```
@@ -26,5 +27,15 @@ Tworzony jest parametr dla joint-state-publishera.
   <node name="robot_state_publisher" pkg="robot_state_publisher" type="state_publisher" />
   <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rvizconfig)" required="true" />
 ```
-Uruchamiane sa 3 nody ktorych wspolprace najlepiej opisuje graf.\
-![](/home/asd/Desktop/rosgraph.png)
+Uruchamiane są 3 nody, których współpracę najlepiej opisuje graf.\
+![](/home/asd/Desktop/rosgraph.png)\
+Trzeci plik launch tworzy argumenty wywołania programu _dh2rpy.py_, które domyślnie wskazują na lokalizację pakietu o nazwie "_zad2_". Argumenty te można nadpisać podczas uruchamiania.
+```xml
+<arg name="infile" default="$(find zad2)/dh.txt"/>
+<arg name="outfile" default="$(find zad2)/param.yaml"/>
+```
+Następnie, korzystając z powyższych argumentów, uruchamiany jest program _dh2rpy.py_.
+```xml
+<node name="dh2rpy" pkg="zad2" type="dh2rpy.py" required="true" output="screen" args="$(arg infile) $(arg outfile)"/>
+```
+Proces zamyka się automatycznie po zakończeniu pracy.
