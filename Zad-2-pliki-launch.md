@@ -28,7 +28,7 @@ Tworzony jest parametr dla joint-state-publishera.
   <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rvizconfig)" required="true" />
 ```
 Uruchamiane są 3 nody, których współpracę najlepiej opisuje graf.\
-![](/home/asd/Desktop/rosgraph.png)\
+![rosgraph](https://user-images.githubusercontent.com/48260452/78871012-5543e100-7a47-11ea-869c-b985ab5b7267.png)
 Trzeci plik launch tworzy argumenty wywołania programu _dh2rpy.py_, które domyślnie wskazują na lokalizację pakietu o nazwie "_zad2_". Argumenty te można nadpisać podczas uruchamiania.
 ```xml
 <arg name="infile" default="$(find zad2)/dh.txt"/>
