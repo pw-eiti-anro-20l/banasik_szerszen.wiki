@@ -28,7 +28,12 @@ Tworzony jest parametr dla joint-state-publishera.
   <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rvizconfig)" required="true" />
 ```
 Uruchamiane są 3 nody, których współpracę najlepiej opisuje graf.\
+\
 ![rosgraph](https://user-images.githubusercontent.com/48260452/78871012-5543e100-7a47-11ea-869c-b985ab5b7267.png)
+\Rviz posture robota odczytuje z topicu tf. Na tym topicu pisze robot_state_publisher.\
+Sa tam wiadomosci opisujace dokladnie wszelkie parametry robota.\
+Aktualizowane sa one na podstawie opisu stanow stawow w topicu Joint_states.\
+Joint state publisher pisze do topicu Joint_states.\
 Trzeci plik launch tworzy argumenty wywołania programu _dh2rpy.py_, które domyślnie wskazują na lokalizację pakietu o nazwie "_zad2_". Argumenty te można nadpisać podczas uruchamiania.
 ```xml
 <arg name="infile" default="$(find zad2)/dh.txt"/>
