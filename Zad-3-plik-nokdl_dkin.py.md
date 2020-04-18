@@ -125,3 +125,31 @@ Później tworzone są wiadomości typu PoseStamped na podstawie obliczonych wcz
 Stamp oznaczający czas ustawia się na czas odebranej wiadomości.\
 \
 Przez 3 publishery publikowane są 3 wiadomości na 3 osobne tematy. Każda określa położenie jednego z 3 stawów.
+```python
+def nokdl_dkin():
+	
+	global pub1
+	global pub2
+	global pub3
+
+	pub1 = rospy.Publisher('nokdl_rviz1', PoseStamped, queue_size = 1)
+	pub2 = rospy.Publisher('nokdl_rviz2', PoseStamped, queue_size = 1)
+	pub3 = rospy.Publisher('nokdl_rviz3', PoseStamped, queue_size = 1)
+
+	rospy.init_node('NOKDL_DKIN', anonymous=True)
+```
+Poniżej znajudje się definicja głównego obiektu, związanego z węzłem o tej samej nazwie. Przy inicjalizacji obiektu tworzone są 3 publishery. Muszą one być zmiennymi globalnymi by były widoczne w callback(). Każdy publisher związany jest ze swoim tematem na który publikuje położenie swojego stawu.
+```python
+	x = []
+```
+```python
+	for i in range(1,4):
+		if rospy.has_param('/x%d' % i ):
+			x.append( rospy.get_param('/x%d' % i ))
+		else:
+			print >> sys.stderr, "Failed reading parameters!"
+			sys.exit(1)
+``` 
+Przy tworzeniu głównego obiektu, z serwera patrametrów, wczytywane są stałe określające geometrę manipulatora. Każda z sześcu stałych wczytywana jest w ten sam sposób.\
+Na przykład tablica x reprezentuje położenia x dla każdego stawu. Ma więc 3 elementy dla robota o 3 stawach. Prametry x1, x2, x3 są więc ładowane do niej w pętli.\
+Sprawdzane jest czy parametry istnieją i jeśli nie wypisywany jest błąd i program się zamyka.
