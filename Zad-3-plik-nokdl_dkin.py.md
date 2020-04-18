@@ -1,6 +1,7 @@
 Plik nokdl_dkin.py jest pythonowym skryptem, który uruchamia węzeł o tej samej nazwie.
 Węzeł ten czyta z tematu /joint_states obrót stawów i na jego podstawie oblicza położenia poszczególnych stawów.
-Położenia te w postaci wiadomości typu PoseStamped zostają wysłane na tematy z których czyta Rviz.
+Położenia te w postaci wiadomości typu PoseStamped zostają wysłane na tematy z których czyta Rviz.\
+\
 Na początku by operować na znanych z teori kinematyki narzędziach zdefiniowano kilka klas:
 ```python
 def Vec(x,y,z):
@@ -56,4 +57,51 @@ def callback(data, args):
 ```
 Args to tablica zawierająca argumenty przekazywane do callback() z zewnątrz. W tym wypadku przekazywane są stałe,
 opisujące wzajemne położenie dwóch stawów, odczytane dalej w programie z serwera parametrów.
-Data to obiekt reprezentujący odebraną wiadomość. Program dalej będzie do niego sięgać/
+Data to obiekt reprezentujący odebraną wiadomość. Program dalej będzie do niego sięgać.
+```python
+	rot1 = Rpy(roll[0], pitch[0], yaw[0])
+	rot2 = Rpy(roll[1], pitch[1], yaw[1])
+	rot3 = Rpy(roll[2], pitch[2], yaw[2])
+
+	vec1 = Vec(x[0],y[0],z[0])
+	vec2 = Vec(x[1],y[1],z[1])
+	vec3 = Vec(x[2],y[2],z[2])
+```
+Na podstawie stałych opisujących model tworzone są znane z kinematyki wektory przesunięcia i macierze obrotu.
+```python
+	rotZ1 = Rpy(0,0,data.position[0])
+	rotZ2 = Rpy(0,0,data.position[1])
+	rotZ3 = Rpy(0,0,data.position[2])
+```
+Powyższe macierze obrotu reprezentują obrót w stawie. Zostają one stworzone na podstawie danych z wiadomości odczytanej z tematu /joint_states.
+```python
+	rot1 = dot(rot1, rotZ1)
+	rot2 = dot(rot2, rotZ2)
+	rot3 = dot(rot3, rotZ3)
+```
+Ostateczny wzajemny obrót dwóch stawów powstaje przez pomnożenie przez siebie dwóch macierzy obrotu, przypomnijmy:\
+-rot1 reprezentuje początkową orientację stawu\
+-rotZ1 reprezentuje zmianę orientacji przez obrót w stawie\
+```python
+	T01 = T(rot1, vec1)
+	T12 = T(rot2, vec2)
+	T23 = T(rot3, vec3)
+```
+Na podstawie obrotu i położenia powstają macierze przekształcenia jednorodnego.
+```python
+	T02 = dot(T01, T12)
+	T03 = dot(T02, T23)
+```
+Kolejne macierze przekształcenia jednorodnego powstają zgodnie z teorią kinematyki, przez mnożenie przekształceń.
+```python
+	quat01 = Quat(T01)
+	quat02 = Quat(T02)
+	quat03 = Quat(T03)
+
+	if quat01[3] == 0 or quat02[3] == 0 or quat03[3] == 0:
+		rospy.logerr("quaternion calculation failed")
+		return
+```
+Ponieważ wiadomość PostStamped wymaga opisu obrotu przez kwaternion, na podstawie macierzy przekształcenia jednorodnego tworzymy kwaterniony. Jest to możliwe ponieważ elementy w lewym górnym rogu tych macierzy są macierzami obrotu.\
+\
+Od razu sprawdzane jest czy dany obrót można opisać kwaternionem. Jeśli nie to element w o indeksie 3 będzie równy 0. W takiej sytuacji położenia stawów nie są publikowane i wypisywana jest odpowiednia wiadomość o błędzie.
