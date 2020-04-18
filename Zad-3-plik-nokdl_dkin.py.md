@@ -1,6 +1,6 @@
-Plik nokdl_dkin.py jest pythonowym skryptem, który uruchamia węzeł o tej samej nazwie.\
-Węzeł ten czyta z tematu /joint_states obrót stawów i na jego podstawie oblicza położenia poszczególnych stawów.\
-Położenia te w postaci wiadomości typu PoseStamped zostają wysłane na tematy z których czyta Rviz.\
+Plik nokdl_dkin.py jest pythonowym skryptem, który uruchamia węzeł o tej samej nazwie.
+Węzeł ten czyta z tematu /joint_states obrót stawów i na jego podstawie oblicza położenia poszczególnych stawów.
+Położenia te w postaci wiadomości typu PoseStamped zostają wysłane na tematy z których czyta Rviz.
 Na początku by operować na znanych z teori kinematyki narzędziach zdefiniowano kilka klas:
 ```python
 def Vec(x,y,z):
@@ -19,7 +19,7 @@ def Rpy(roll, pitch, yaw):
                        cos(pitch)*sin(roll),
                        cos(pitch)*cos(roll)]])
 ```
-Klasa Rpy reprezentuje macierz obrotu w notacji roll pitch yaw.\
+Klasa Rpy reprezentuje macierz obrotu w notacji roll pitch yaw.
 Jest ona wykorzystywana do opisu obrotu stawu względem stawu poprzedzającego.
 ```python
 def T(rot, vec):
@@ -27,7 +27,7 @@ def T(rot, vec):
 	t = append(t, array([[0,0,0,1]]), axis=0)
 	return t
 ```
-Klasa T reprezentuje macierz przekształcenia jednorodnego, tworzoną na podstawie wektora przesunięcia\
+Klasa T reprezentuje macierz przekształcenia jednorodnego, tworzoną na podstawie wektora przesunięcia
 oraz macierzy obrotu.
 ```python
 def Quat(rot):
@@ -41,9 +41,9 @@ def Quat(rot):
 	z = (rot[1,0]-rot[0,1])/(4*w)
 	return [x, y, z, w]
 ```
-Klasa Quat reprezentuje kwaternion opisujący obrót. Powstaje on na podstawie macierzy obrotu.\
+Klasa Quat reprezentuje kwaternion opisujący obrót. Powstaje on na podstawie macierzy obrotu.
 \
-Następnie definiowana jest metoda callback(). Jest ona wywoływana zawesze gdy na słuchanym temacie /joint_states\
+Następnie definiowana jest metoda callback(). Jest ona wywoływana zawesze gdy na słuchanym temacie /joint_states
 pojawi się nowa wiadamość.
 ```python
 def callback(data, args):
@@ -54,6 +54,6 @@ def callback(data, args):
 	pitch = args[4]
 	yaw = args[5]
 ```
-Args to tablica zawierająca argumenty przekazywane do callback() z zewnątrz. W tym wypadku przekazywane są stałe,\
-opisujące wzajemne położenie dwóch stawów, odczytane dalej w programie z serwera parametrów.\
-Data to obiekt reprezentujący odebraną wiadomość. Program dalej będzie do niego sięgać.
+Args to tablica zawierająca argumenty przekazywane do callback() z zewnątrz. W tym wypadku przekazywane są stałe,
+opisujące wzajemne położenie dwóch stawów, odczytane dalej w programie z serwera parametrów.
+Data to obiekt reprezentujący odebraną wiadomość. Program dalej będzie do niego sięgać/
