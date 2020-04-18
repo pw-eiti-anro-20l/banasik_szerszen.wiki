@@ -26,3 +26,13 @@ Pierwszy staw zachował możliwość obrotu w pełnym stopniu:
 ```
 Zasadę ilustruje rysunek:
 ![joint1](https://user-images.githubusercontent.com/48260452/79632978-e9f2c100-8162-11ea-9add-bbc9bb8af4fe.png)
+Drugi staw obraca się w zakresie od 0 do 180 stopni:
+```xml
+<limit effort="1000.0" lower="${-3.14-theta2}" upper="${-theta2}" velocity="0.5"/>
+```
+![joint2](https://user-images.githubusercontent.com/48260452/79633097-8fa63000-8163-11ea-846e-73abed981134.png)
+Trzeci staw obraca się od -135 do 135 stopni:
+```xml
+<limit effort="1000.0" lower="${-2.35-theta3}" upper="${2.35-theta3}" velocity="0.5"/>
+```
+![joint3](https://user-images.githubusercontent.com/48260452/79633111-ae0c2b80-8163-11ea-89b0-8d64c5f5ffd1.png)
