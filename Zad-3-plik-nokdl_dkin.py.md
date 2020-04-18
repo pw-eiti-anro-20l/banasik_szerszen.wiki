@@ -151,5 +151,23 @@ Poniżej znajudje się definicja głównego obiektu, związanego z węzłem o te
 			sys.exit(1)
 ``` 
 Przy tworzeniu głównego obiektu, z serwera patrametrów, wczytywane są stałe określające geometrę manipulatora. Każda z sześcu stałych wczytywana jest w ten sam sposób.\
+\
 Na przykład tablica x reprezentuje położenia x dla każdego stawu. Ma więc 3 elementy dla robota o 3 stawach. Prametry x1, x2, x3 są więc ładowane do niej w pętli.\
+\
 Sprawdzane jest czy parametry istnieją i jeśli nie wypisywany jest błąd i program się zamyka.
+```python
+	rospy.Subscriber('/joint_states', JointState, callback, (x, y, z, roll, pitch, yaw ))
+	
+	rospy.spin()
+```
+Główny węzeł słucha tematu /joint_states przez Subscribera. Ostatnim argumentem konstruktora Subscribera jest tablica argumentów przekazywanych do metody callback(). Składa się ona z wczytanych parametrów.\
+\
+By program pozostawał włączony dopóki nie zostanie ręcznie zkillowany wywoływana jest funkcja rospy.spin().
+```python
+if __name__ == '__main__':
+	try:
+		nokdl_dkin()
+	except rospy.ROSInterruptException:
+		pass
+```
+Na końcu znajduje się standarowa inicjalizacja głównego obiektu z zabrzpieczeniem przed błędami.
