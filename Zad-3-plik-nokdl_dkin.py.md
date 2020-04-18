@@ -105,3 +105,23 @@ Kolejne macierze przekształcenia jednorodnego powstają zgodnie z teorią kinem
 Ponieważ wiadomość PostStamped wymaga opisu obrotu przez kwaternion, na podstawie macierzy przekształcenia jednorodnego tworzymy kwaterniony. Jest to możliwe ponieważ elementy w lewym górnym rogu tych macierzy są macierzami obrotu.\
 \
 Od razu sprawdzane jest czy dany obrót można opisać kwaternionem. Jeśli nie to element w o indeksie 3 będzie równy 0. W takiej sytuacji położenia stawów nie są publikowane i wypisywana jest odpowiednia wiadomość o błędzie.
+```python
+msg = PoseStamped()
+	msg.header.stamp = data.header.stamp
+	msg.header.frame_id = "/base_link"
+
+	msg.pose.position.x = T01[0,3]
+	msg.pose.position.y = T01[1,3]
+	msg.pose.position.z = T01[2,3]
+
+	msg.pose.orientation.x = quat01[0]
+	msg.pose.orientation.y = quat01[1]
+	msg.pose.orientation.z = quat01[2]
+	msg.pose.orientation.w = quat01[3]
+
+	pub1.publish(msg)
+```
+Później tworzone są wiadomości typu PoseStamped na podstawie obliczonych wcześniej macierzy przekształcenia jednorodnego i kwaternionów. Niezbędne jest podanie frame_id, które definiuje ustalony układ współrzędnych - w naszym modelu base_link.
+Stamp oznaczający czas ustawia się na czas odebranej wiadomości.\
+\
+Przez 3 publishery publikowane są 3 wiadomości na 3 osobne tematy. Każda określa położenie jednego z 3 stawów.
