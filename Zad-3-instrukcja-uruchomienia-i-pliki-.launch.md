@@ -1,5 +1,36 @@
+## Informacje ogólne
+Poniższy projekt ma na celu zastosowanie prostego zadania kinematyki do obliczenia położeń stawów manipulatora względem układu współrzędnych podstawy i wykorzystaniu tych położeń do wizualizacji robota w programie _Rviz_ w środowisku ROS.  
 ## Instrukcja uruchomienia
+Po pobraniu wymaganych plików z repozytorium i umieszczeniu ich w katalogu roboczym ROS, należy uruchomić podstawowy segment systemu poprzez uruchomienie rviz.launch. 
+```
+$ roslaunch zad3 rviz.launch
+```
+Wynikiem powinno być otwarcie dwóch okien: Rviz oraz joint_state_publisher. W oknie Rviz powinien być widoczny niedziałający model robota. W zakładce "Displays" znajdują się trzy modele wizualizacji: _RobotModel_, _kdl_dkin_ oraz _nokdl_dkin_. Domyślnie wszystkie są włączone. Widoczność modeli można kontrolować za pomocą przycisków znajdujących się na prawo od nazwy.
 
+Aby "ożywić" model robota można:
+1. Wykorzystać plik pub.launch do uruchomienia wszystkich programów publikujących położenie robota.
+```
+$ roslaunch zad3 pub.launch
+```
+2. Włączać programy osobno, pamiętając aby wcześniej uaktualnić serwer parametrów. Wszystkie przydatne komendy zapisano poniżej:
+
+_uaktualnienie serwera parametrów:_
+```
+$ roscd zad3
+$ rosparam load param/param.yaml
+```
+_uruchomienie kdl_dkin_
+```
+$ rosrun zad3 kdl_dkin.py
+```
+_uruchomienie nokdl_dkin_
+```
+$ rosrun zad3 nokdl_dkin.py
+```
+_uruchomienie modelu robota_
+```
+$ rosrun robot_state_publisher robot_state_publisher
+```
 ## Opis plików launch
 ### Plik rviz.launch
 Plik rviz.launch służy do szybkiego uruchomienia aplikacji _Rviz_ z właściwymi ustawieniami oraz programu _Joint state publisher_.
@@ -24,19 +55,11 @@ Na koniec włączane są program _Joint state publisher_ oraz _Rviz_. Aplikacja 
 ### Plik pub.launch
 Plik pub.lauch odpowiada za jednoczesne uruchomienie trzech programów publikujących położenia stawów robota używane przy wyświetlaniu jego modelu w programie _Rviz_.
 
-Początkowo zostaje wczytany plik .xacro opisujący model robota.
-```xml
-<arg name="model" default="$(find zad3)/urdf/model.urdf.xacro"/>
-```
-Następnie model ten jest tłumaczony na parametr kompatybilny z programami.
-```xml
-<param name="robot_description" command="$(find xacro)/xacro.py $(arg model)" />
-```
-Serwer parametrów zostaje uaktualniony o parametry zawarte w pilku _param.yaml_.
+Początkowo serwer parametrów zostaje uaktualniony o parametry zawarte w pilku _param.yaml_.
 ```xml
 <rosparam file="$(find zad3)/param/param.yaml" />
 ```
-Na koniec włączane są programy _robot_state_publisher_, _kdl_dkin_ oraz _nokdl_dkin_ publikujące wiadomości o położeniach poszczególnych stawów robota.
+Następnie włączane są programy _robot_state_publisher_, _kdl_dkin_ oraz _nokdl_dkin_ publikujące wiadomości o położeniach poszczególnych stawów robota.
 ```xml
 <node name="kdl_dkin" pkg="zad3" type="kdl_dkin.py" />
 <node name="nokdl_dkin" pkg="zad3" type="nokdl_dkin.py" />
