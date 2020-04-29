@@ -31,7 +31,18 @@ Drugi staw może się maksymalnie obrócić do -3.14.\
 \
 Mechanizm ucinania zadziałał. Argument został zmieniony na granicę zakresu i został wykonany płynny ruch, podobny do tego z poprzedniego przypadku.\
 \
-
-
+Następnie przetestowano oint_control_service.\
+Kod tej usługi jest w większości dzielony z kodem jint_control_service, więc jeśli poprzedni działał, ten również powinien.\
+Wywołano interpolację w trybie liniowym i wielomianowym dla argumentów położenia{2 1 3}\
+\
 ![ointLin](https://user-images.githubusercontent.com/48260452/80626430-b6f7d980-8a4e-11ea-800e-ae7678b61120.png)
 ![oinNielinpng](https://user-images.githubusercontent.com/48260452/80626444-be1ee780-8a4e-11ea-9d29-df05e5d7f41c.png)
+\
+Interpolacja położenia działa zgodnie z założeniami, podobnie jak dla jint.\
+Śledzenie na wykresie interpolacji orientacji w podobny sposób jak położenia w powyższych przypadkach nie jest możliwe.\
+Powodem jest to że interpolowany jest kąt obrotu, co prowadzi do ruchu zgodnego z założeniami.\
+Jednak na podstawie chwilowego kąta tworzony jest kwaternion i to on wysyłany jest wiadomości.\
+Trajektorie 4 wartości kwaternionu niewiele mówią o przebiegu zmian orientacji.\
+Potwierdzono jedynie, że orientacja końcowa jest zgodna z oczekiwaną i organoleptycznie oceniono, że obrót odbywa się w złożony sposób:\
+-wokól jednej osi przez cały ruch
+-z prędkością stałą lub ciągłą zależnie od trybu interpolacji
