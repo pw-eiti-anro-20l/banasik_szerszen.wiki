@@ -2,8 +2,7 @@ W celu przetstowania systemu najpierw uruchomiono rviz.launch a potem joint.laun
 \
 ![graf](https://user-images.githubusercontent.com/48260452/80626406-ae070800-8a4e-11ea-8e99-8774541e38be.png)
 \
-Zostały stworzone węzły zgodnie z oczekiwaniami. Jint publikuje położenia stawów interpretowane przez robot_state_publishera, który pisze na temacie czytanym przez rviz. Oint pisze bezpośrednio do innego tematu 
-czytanego przez rviz.\
+Zostały stworzone węzły i tematy zgodnie z oczekiwaniami. Węzeł jint publikuje położenia stawów na temacie /Joint_states. Węzeł robot_state_publisher czyta z tego tematu i pisze na temacie /tf czytanym przez rviz. Węzeł oint pisze bezpośrednio do tematu /oint_rviz czytanego przez rviz.\
 \
 Następnie wywołano jint_control_service w trybie liniowej interpolacji z argumentami pozycji {-3, -2, 1} w czasie 5.
 Orientację stawów w czasie przedstawia poniższy wykres.\
