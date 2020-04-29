@@ -4,7 +4,13 @@ W celu przetstowania systemu najpierw uruchomiono rviz.launch a potem joint.laun
 \
 Zostały stworzone węzły zgodnie z oczekiwaniami. Jint publikuje położenia stawów interpretowane przez robot_state_publishera, który pisze na temacie czytanym przez rviz. Oint pisze bezpośrednio do innego tematu 
 czytanego przez rviz.\
+\
+Następnie wywołano jint_control_service w trybie liniowej interpolacji z argumentami pozycji {-3, -2, 1} w czasie 5.\
+Orientację stawów w czasie przedstawia poniższy wykres.\
+\
 ![liniowy](https://user-images.githubusercontent.com/48260452/80620697-9b88d080-8a46-11ea-8012-27141cc8af9f.png)
+\
+Jak widać dokonano prawidłowej interpolacji liniowej w zadanym czasie.
 ![liniowy2](https://user-images.githubusercontent.com/48260452/80620722-a5123880-8a46-11ea-9efc-602b738c417c.png)
 ![nieliniowy1](https://user-images.githubusercontent.com/48260452/80620748-ad6a7380-8a46-11ea-9e93-e8f34bb9fc2a.png)
 ![nieliniowyTeta2-5](https://user-images.githubusercontent.com/48260452/80620750-af343700-8a46-11ea-819f-f52eb557e787.png)
