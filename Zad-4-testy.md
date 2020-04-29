@@ -29,7 +29,7 @@ Drugi staw może się maksymalnie obrócić do -3.14.\
 \
 ![nieliniowyTeta2-5](https://user-images.githubusercontent.com/48260452/80620750-af343700-8a46-11ea-819f-f52eb557e787.png)
 \
-Mechanizm ucinania zadziałał. Argument został zmieniony na granicę zakresu i został wykonany płynny ruch, podobny do tego z poprzedniego przypadku.\
+Mechanizm ucinania zadziałał. Argument został zmieniony na granicę zakresu i został wykonany płynny ruch, podobny do tego z poprzedniego przypadku. Mechanizm ten działa dla każdego z 3 stawów. Gdy dojdzie do ucięcia wypisana zostaje stosowna wiadomość.\
 \
 Następnie przetestowano oint_control_service.\
 Kod tej usługi jest w większości dzielony z kodem jint_control_service, więc jeśli poprzedni działał, ten również powinien.\
@@ -39,6 +39,9 @@ Wywołano interpolację w trybie liniowym i wielomianowym dla argumentów poło�
 ![oinNielinpng](https://user-images.githubusercontent.com/48260452/80626444-be1ee780-8a4e-11ea-9d29-df05e5d7f41c.png)
 \
 Interpolacja położenia działa zgodnie z założeniami, podobnie jak dla jint.\
+\
+Następnie do obu usług podawano jako argument zerowy lub ujemny czas ruchu. Za każdym razem wypisywany był tylko komunikat błednego argumentu i nie wykonywano żadnego ruchu. Zabezpieczenie zadziałało zgodnie z założeniem.\
+\
 Śledzenie na wykresie interpolacji orientacji w podobny sposób jak położenia w powyższych przypadkach nie jest możliwe.\
 Powodem jest to że interpolowany jest kąt obrotu, co prowadzi do ruchu zgodnego z założeniami.\
 Jednak na podstawie chwilowego kąta tworzony jest kwaternion i to on wysyłany jest wiadomości.\
