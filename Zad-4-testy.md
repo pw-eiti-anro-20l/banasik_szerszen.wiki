@@ -5,7 +5,7 @@ W celu przetstowania systemu najpierw uruchomiono rviz.launch a potem joint.laun
 Zostały stworzone węzły zgodnie z oczekiwaniami. Jint publikuje położenia stawów interpretowane przez robot_state_publishera, który pisze na temacie czytanym przez rviz. Oint pisze bezpośrednio do innego tematu 
 czytanego przez rviz.\
 \
-Następnie wywołano jint_control_service w trybie liniowej interpolacji z argumentami pozycji {-3, -2, 1} w czasie 5.\
+Następnie wywołano jint_control_service w trybie liniowej interpolacji z argumentami pozycji {-3, -2, 1} w czasie 5.
 Orientację stawów w czasie przedstawia poniższy wykres.\
 \
 ![liniowy](https://user-images.githubusercontent.com/48260452/80620697-9b88d080-8a46-11ea-8012-27141cc8af9f.png)
