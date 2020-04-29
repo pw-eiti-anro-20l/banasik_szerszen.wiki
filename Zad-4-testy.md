@@ -10,9 +10,28 @@ Orientację stawów w czasie przedstawia poniższy wykres.\
 \
 ![liniowy](https://user-images.githubusercontent.com/48260452/80620697-9b88d080-8a46-11ea-8012-27141cc8af9f.png)
 \
-Jak widać dokonano prawidłowej interpolacji liniowej w zadanym czasie.
+Jak widać dokonano prawidłowej interpolacji liniowej w zadanym czasie.\
+\
+Następnie powtórzono wywołanie z zerowym położeniem stawów.\
+\
 ![liniowy2](https://user-images.githubusercontent.com/48260452/80620722-a5123880-8a46-11ea-9efc-602b738c417c.png)
+\
+Po raz kolejny otrzymano przewidywany przebieg.\
+\
+Następnie wywołano service w trybie interpolacji wielomianowej z argumentami {1.5, -3, -1.5}\
+\
 ![nieliniowy1](https://user-images.githubusercontent.com/48260452/80620748-ad6a7380-8a46-11ea-9e93-e8f34bb9fc2a.png)
+\
+Widoczne jest że przebieg jest nielinowy. Można ocenić że nachylenie przebiegów położenia, będące proporcjonalne do prędkości, spełnia założenia ciągłości. Na początku jest zerowe i rośnie. W połowie ruchu osiąga maksimum a potem znów opada do 0.\
+\
+Przetestowano funkcjonalność ograniczania ruchu w stawach. Jako argumenty podano {1.5, -5, -1.5}.\
+Drugi staw może się maksymalnie obrócić do -3.14.\
+\
 ![nieliniowyTeta2-5](https://user-images.githubusercontent.com/48260452/80620750-af343700-8a46-11ea-819f-f52eb557e787.png)
+\
+Mechanizm ucinania zadziałał. Argument został zmieniony na granicę zakresu i został wykonany płynny ruch, podobny do tego z poprzedniego przypadku.\
+\
+
+
 ![ointLin](https://user-images.githubusercontent.com/48260452/80626430-b6f7d980-8a4e-11ea-800e-ae7678b61120.png)
 ![oinNielinpng](https://user-images.githubusercontent.com/48260452/80626444-be1ee780-8a4e-11ea-9d29-df05e5d7f41c.png)
