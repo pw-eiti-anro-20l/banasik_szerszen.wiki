@@ -43,6 +43,6 @@ Interpolacja położenia działa zgodnie z założeniami, podobnie jak dla jint.
 Powodem jest to że interpolowany jest kąt obrotu, co prowadzi do ruchu zgodnego z założeniami.\
 Jednak na podstawie chwilowego kąta tworzony jest kwaternion i to on wysyłany jest wiadomości.\
 Trajektorie 4 wartości kwaternionu niewiele mówią o przebiegu zmian orientacji.\
-Potwierdzono jedynie, że orientacja końcowa jest zgodna z oczekiwaną i organoleptycznie oceniono, że obrót odbywa się w złożony sposób:\
--wokól jednej osi przez cały ruch
+Potwierdzono jedynie, że orientacja końcowa jest zgodna z oczekiwaną i organoleptycznie oceniono, że obrót odbywa się w założony sposób:\
+-wokól jednej osi przez cały ruch\
 -z prędkością stałą lub ciągłą zależnie od trybu interpolacji
