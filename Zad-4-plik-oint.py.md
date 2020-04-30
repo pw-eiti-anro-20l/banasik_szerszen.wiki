@@ -1,5 +1,5 @@
 Jest to węzeł związany z usługą interpolującą ruch i obrót układu współrzędnych.\
-Na początku zdefiniowane są funkcje interpolujące.\
+Na początku zdefiniowane są funkcje interpolujące.
 ```python
 def linear_interpolation(t, x0, x1, time_period):
     return x0 + (x1-x0)*t/time_period
@@ -10,10 +10,10 @@ def polynomial_interpolation(t, x0, x1, time_period):
 
     return x0 + b*(t**2) + a*(t**3)
 ```
-Obliczają one wartość pojedynczej zmiennej w danej chwili czasowej na podstawie wartości początkowej i końcowej oraz czasu ruchu. Interpolacja liniowa korzysta ze znanego wzoru.\
+Obliczają one wartość pojedynczej zmiennej w danej chwili czasowej (t) na podstawie wartości początkowej (x0) i końcowej (x1) oraz czasu ruchu (time_period). Interpolacja liniowa korzysta ze znanego wzoru.\
 Interpolacja wielomianowa stosuje wielomian 3 stopnia o współczynnikach dobranych w taki sposób by:\
 -przebieg prędkości był ciągły tj. równy 0 na początku i końcu,\
--wartość położenia na początku i konću ruchu była zgodna z podaną.\
+-wartość położenia na początku i konću ruchu była zgodna z podaną.
 ```python
 def handle(req):
     global lock
@@ -22,10 +22,61 @@ def handle(req):
 ```
 Funkcja handle jest wywoływana gdy wywoływana jest usługa oint_control_service.\
 Każde wywołanie usługi korzysta z tego samego zestawu zmiennych globalnych. Każda zostanie później opisana osobno.\
-Argument req reprezentuje argumenty wywołania usługi. Jest strukturą zdefiniowaną w pliku OintControl.srv w folderze srv.\
+Argument req reprezentuje argumenty wywołania usługi. Jest strukturą zdefiniowaną w pliku OintControl.srv w folderze srv.
 ```python
     while lock == True:
         sleep(1)
     lock = True
 ```
-Zmienna globalna lock służy do blokowania usługi, gdy jest w trakcie wykonywania. Uniemożliwa to wywołanie jednocześnie wielu usług interpolujących, które pisałyby do tego samego tematu. 
+Zmienna globalna lock służy do blokowania usługi, gdy jest w trakcie wykonywania. Uniemożliwa to wywołanie jednocześnie wielu usług interpolujących, które pisałyby do tego samego tematu.
+```python
+    if req.mode == 'linear':
+        fun = linear_interpolation
+    elif req.mode == 'polynomial':
+        fun = polynomial_interpolation
+    else:
+        print >> stderr, "Received undefined type of interpolation: %s" % req.mode.capitalize()
+        lock = False
+        return "Undefined interpolation: %s. Service interrupted! " % req.mode.capitalize()
+```
+Sprawdzany jest tryb interpolacji i referencja na odpowiednią funkcję zostanie wykorzystana w dalszej części programu.\
+Jeśli podano nieprawidłowy tryb interpoloacji usługa nie wykona ruchu, tylko wypisze komunikat o błędzie. Zamek zostaje w tym przypadku zwolniony by umożliwić dalsze wywołania usługi.
+```python
+    if not req.time > 0.0:
+        print >> stderr, "Received invalid time value: %s" % req.time
+        lock = False
+        return "Passed invalid time value: %s. Expected positive float64. Service interrupted!" % req.time
+```
+Podobny mechanizm zabezpiecza podanie nieprawidłowego tj. niedodatniego czasu ruchu.
+```python
+    msg = PoseStamped()
+    msg.header.frame_id = 'base_link'
+```
+Stworzona zostaje jedna wiadomość, która później będzie tylko modyfikowana przed wysłaniem.\
+Ponieważ w usłudze podajemy posturę bezwzględną układu, za każdym razem układem odniesienia będzie base_link, czyli nieruchomy człon podstawowy robota.
+```python
+    t = 0
+    rate = rospy.Rate(20)
+    while t < req.time:
+
+...
+
+    if req.time - t < 0.05:
+        t = req.time
+    else:
+        t += 0.05
+    rate.sleep()
+
+```
+Zmienna t reprezentuje chwilę ruchu. Zaczyna się ona od 0 i kończy na podanym czasie ruchu. Pętla przechodzi z częstotliwością 20Hz. Konstrukcja warunkowa na końcu pętli zabezpiecza przed nieprawidłowym działaniem, jeśli podano czas niebędący wielokrotnością 0.05 sekundy.
+```python
+    msg.header.stamp = rospy.get_rostime()
+```
+Czas wiadomości ustawiany jest w standardowy sposób.\
+```python
+    msg.pose.position.x = fun( t, pose_now[0], req.x, req.time )
+    msg.pose.position.y = fun( t, pose_now[1], req.y, req.time )
+    msg.pose.position.z = fun( t, pose_now[2], req.z, req.time )
+```
+Położenie x,y,z układu obliczany jest przez funkcję interpolującą, która została wcześniej wybrana.\
+Zmienna globalna pose_now reprezentuje posturę układu przed rozpoczęciem ruchu i służy za wartość początkową dla funkcji interpolujących.
