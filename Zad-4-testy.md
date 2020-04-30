@@ -41,7 +41,11 @@ Interpolacja położenia działa zgodnie z założeniami, podobnie jak dla jint.
 \
 Następnie do obu usług podawano jako argument zerowy lub ujemny czas ruchu. Za każdym razem wypisywany był tylko komunikat błednego argumentu i nie wykonywano żadnego ruchu. Zabezpieczenie zadziałało zgodnie z założeniem.\
 \
-Śledzenie na wykresie interpolacji orientacji w podobny sposób jak położenia w powyższych przypadkach nie jest możliwe.\
+Śledzenie na wykresie interpolacji orientacji w podobny sposób jak położenia w powyższych przypadkach nie jest możliwe.Poniej zamieszczono interpolacj
+\
+![poly](https://user-images.githubusercontent.com/48260452/80682123-396db100-8ac2-11ea-80f7-cdfe84a7db17.png)
+![lin](https://user-images.githubusercontent.com/48260452/80682126-3a064780-8ac2-11ea-99b6-eee5117c91b8.png)
+\
 Powodem jest to że interpolowany jest kąt obrotu, co prowadzi do ruchu zgodnego z założeniami.\
 Jednak na podstawie chwilowego kąta tworzony jest kwaternion i to on wysyłany jest wiadomości.\
 Trajektorie 4 wartości kwaternionu niewiele mówią o przebiegu zmian orientacji.\
