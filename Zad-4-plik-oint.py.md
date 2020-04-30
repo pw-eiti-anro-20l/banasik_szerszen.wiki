@@ -61,22 +61,45 @@ Ponieważ w usłudze podajemy posturę bezwzględną układu, za każdym razem u
 
 ...
 
-    if req.time - t < 0.05:
-        t = req.time
-    else:
-        t += 0.05
-    rate.sleep()
+        if req.time - t < 0.05:
+            t = req.time
+        else:
+            t += 0.05
+        rate.sleep()
 
 ```
 Zmienna t reprezentuje chwilę ruchu. Zaczyna się ona od 0 i kończy na podanym czasie ruchu. Pętla przechodzi z częstotliwością 20Hz. Konstrukcja warunkowa na końcu pętli zabezpiecza przed nieprawidłowym działaniem, jeśli podano czas niebędący wielokrotnością 0.05 sekundy.
 ```python
-    msg.header.stamp = rospy.get_rostime()
+        msg.header.stamp = rospy.get_rostime()
 ```
 Czas wiadomości ustawiany jest w standardowy sposób.\
 ```python
-    msg.pose.position.x = fun( t, pose_now[0], req.x, req.time )
-    msg.pose.position.y = fun( t, pose_now[1], req.y, req.time )
-    msg.pose.position.z = fun( t, pose_now[2], req.z, req.time )
+        msg.pose.position.x = fun( t, pose_now[0], req.x, req.time )
+        msg.pose.position.y = fun( t, pose_now[1], req.y, req.time )
+        msg.pose.position.z = fun( t, pose_now[2], req.z, req.time )
 ```
 Położenie x,y,z układu obliczany jest przez funkcję interpolującą, która została wcześniej wybrana.\
 Zmienna globalna pose_now reprezentuje posturę układu przed rozpoczęciem ruchu i służy za wartość początkową dla funkcji interpolujących.
+```python
+        roll  = fun( t, pose_now[3], req.roll , req.time )
+        pitch = fun( t, pose_now[4], req.pitch, req.time )
+        yaw   = fun( t, pose_now[5], req.yaw  , req.time )
+```
+Usługa jako argument przyjmuje orientację układu w notacji roll, pitch, yaw. Funkcja interpolująca oblicza pośrednie wartości kątów w tej notacji. Interpolowany jest kąt, nie wartości składowych kwaternionu.
+```python
+        rot = Rotation.RPY(roll,pitch,yaw)
+        quat = rot.GetQuaternion()
+```
+By na podstawie kątów rpy stworzyć kwaternion należy, korzystając z biblioteki PyKDL, stworzyć macierz rotacji i na jej podstawie kwaternion.
+```python
+        msg.pose.orientation.x = quat[0]
+        msg.pose.orientation.y = quat[1]
+        msg.pose.orientation.z = quat[2]
+        msg.pose.orientation.w = quat[3]
+```
+Kwaternion jest obliczany ponieważ wiadomość typu PoseStamped w ten sposób wyraża orientację.
+```python
+        pub.publish(msg)
+```
+Wiadomość jest publikowana na końcu pętli. Jest to cały czas ta sama wiadomość, której składowe są tylko modyfikowane.
+Przy wybranym sposobie sterowania pętlą jej zawartość musi być powtórzona jeden raz po zakończeniu, stąd powtózenie kodu.
