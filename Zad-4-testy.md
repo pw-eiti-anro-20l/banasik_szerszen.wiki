@@ -49,4 +49,4 @@ Następnie do obu usług podawano jako argument zerowy lub ujemny czas ruchu. Za
 Powodem takiego kształtu wykresów jest to że interpolowany jest kąt obrotu, co prowadzi do ruchu zgodnego z założeniami.\
 Jednak na podstawie chwilowego kąta tworzony jest kwaternion i to on wysyłany jest w wiadomości.\
 Trajektorie 4 wartości kwaternionu niewiele mówią o przebiegu zmian orientacji.\
-Potwierdzono jedynie, że orientacja końcowa jest zgodna z zadaną i w przypadku interpolacji wielomianowej przebiegi mają ciągłą pochodną. Organoleptycznie oceniono, że obrót odbywa się wokół jednej osi\
+Potwierdzono jedynie, że orientacja końcowa jest zgodna z zadaną i w przypadku interpolacji wielomianowej przebiegi mają ciągłą pochodną. Organoleptycznie oceniono, że obrót odbywa się wokół jednej osi.
