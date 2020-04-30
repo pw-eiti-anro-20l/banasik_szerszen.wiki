@@ -41,6 +41,8 @@ Interpolacja położenia działa zgodnie z założeniami, podobnie jak dla jint.
 \
 Następnie do obu usług podawano jako argument zerowy lub ujemny czas ruchu. Za każdym razem wypisywany był tylko komunikat błednego argumentu i nie wykonywano żadnego ruchu. Zabezpieczenie zadziałało zgodnie z założeniem.\
 \
+Do obu usług próbowano podać jako tryb interpolacji losowe ciągi znaków. Podobnie jak przy nieprawidłowym czasie wypisywany był tylko stosowny komunikat.\
+\
 Śledzenie na wykresie interpolacji orientacji w podobny sposób, jak położenia w powyższych przypadkach, nie jest możliwe. Ponżiej zamieszczono wyniki interpolacji liniowej a pod spodem wielomianowej.\
 \
 ![lin](https://user-images.githubusercontent.com/48260452/80682126-3a064780-8ac2-11ea-99b6-eee5117c91b8.png)
