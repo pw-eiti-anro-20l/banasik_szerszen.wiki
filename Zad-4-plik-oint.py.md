@@ -20,5 +20,12 @@ def handle(req):
     global pose_now
     global pub
 ```
+Funkcja handle jest wywoływana gdy wywoływana jest usługa oint_control_service.\
 Każde wywołanie usługi korzysta z tego samego zestawu zmiennych globalnych. Każda zostanie później opisana osobno.\
-Argument req reprezentuje argumenty wywołania usługi. Jest strukturą zdefiniowaną w pliku OintControl.srv w folderze srv.
+Argument req reprezentuje argumenty wywołania usługi. Jest strukturą zdefiniowaną w pliku OintControl.srv w folderze srv.\
+```python
+    while lock == True:
+        sleep(1)
+    lock = True
+```
+Zmienna globalna lock służy do blokowania usługi, gdy jest w trakcie wykonywania. Uniemożliwa to wywołanie jednocześnie wielu usług interpolujących, które pisałyby do tego samego tematu. 
