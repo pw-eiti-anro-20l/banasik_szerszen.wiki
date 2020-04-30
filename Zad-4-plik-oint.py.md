@@ -106,7 +106,8 @@ Kwaternion jest obliczany ponieważ wiadomość typu PoseStamped w ten sposób w
         pub.publish(msg)
 ```
 Zmienna pub jest globalną zmienną typu Publisher. Jest ona tworzona raz przy tworzeniu węzła związanego z usługą. Wszystkie wywołania usługi publikują za jej pomocą.\
-Wiadomość jest publikowana na końcu pętli. Jest to cały czas ta sama wiadomość, której składowe są tylko modyfikowane.\ Przy wybranym sposobie sterowania pętlą jej zawartość musi być powtórzona jeden raz po zakończeniu, stąd powtózenie kodu.
+Wiadomość jest publikowana na końcu pętli. Jest to cały czas ta sama wiadomość, której składowe są tylko modyfikowane.\
+Przy wybranym sposobie sterowania pętlą jej zawartość musi być powtórzona jeden raz po zakończeniu, stąd powtózenie kodu.
 ```python
     pose_now[0] = msg.pose.position.x
     pose_now[1] = msg.pose.position.y
@@ -128,7 +129,7 @@ def jint():
     global pub
 ```
 Dalej znajduje się definicja funkcji inicjalizującej węzeł związany z usługą, który wykorzystuje powyżej opisane funkcje.\
-Przy inicjalizacji obiektu tworzone są 3 opisane wcześniej zmienne globalne.\
+Przy inicjalizacji obiektu tworzone są 3 opisane wcześniej zmienne globalne.
 ```python
     lock = False
     pose_now = [0.0]*6
