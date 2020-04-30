@@ -68,11 +68,13 @@ Ponieważ w usłudze podajemy posturę bezwzględną układu, za każdym razem u
         rate.sleep()
 
 ```
-Zmienna t reprezentuje chwilę ruchu. Zaczyna się ona od 0 i kończy na podanym czasie ruchu. Pętla przechodzi z częstotliwością 20Hz. Konstrukcja warunkowa na końcu pętli zabezpiecza przed nieprawidłowym działaniem, jeśli podano czas niebędący wielokrotnością 0.05 sekundy.
+Zmienna t reprezentuje chwilę ruchu. Zaczyna się ona od 0 i kończy na podanym czasie ruchu.\
+Pętla przechodzi z częstotliwością 20Hz.\
+Konstrukcja warunkowa na końcu pętli zabezpiecza przed nieprawidłowym działaniem, jeśli podano czas niebędący wielokrotnością 0.05 sekundy.
 ```python
         msg.header.stamp = rospy.get_rostime()
 ```
-Czas wiadomości ustawiany jest w standardowy sposób.\
+Czas wiadomości ustawiany jest w standardowy sposób.
 ```python
         msg.pose.position.x = fun( t, pose_now[0], req.x, req.time )
         msg.pose.position.y = fun( t, pose_now[1], req.y, req.time )
@@ -85,7 +87,9 @@ Zmienna globalna pose_now reprezentuje posturę układu przed rozpoczęciem ruch
         pitch = fun( t, pose_now[4], req.pitch, req.time )
         yaw   = fun( t, pose_now[5], req.yaw  , req.time )
 ```
-Usługa jako argument przyjmuje orientację układu w notacji roll, pitch, yaw. Funkcja interpolująca oblicza pośrednie wartości kątów w tej notacji. Interpolowany jest kąt, nie wartości składowych kwaternionu.
+Usługa jako argument przyjmuje orientację układu w notacji roll, pitch, yaw.\
+Funkcja interpolująca oblicza pośrednie wartości kątów w tej notacji.\
+Interpolowany jest kąt, nie wartości składowych kwaternionu.
 ```python
         rot = Rotation.RPY(roll,pitch,yaw)
         quat = rot.GetQuaternion()
@@ -101,5 +105,49 @@ Kwaternion jest obliczany ponieważ wiadomość typu PoseStamped w ten sposób w
 ```python
         pub.publish(msg)
 ```
-Wiadomość jest publikowana na końcu pętli. Jest to cały czas ta sama wiadomość, której składowe są tylko modyfikowane.
-Przy wybranym sposobie sterowania pętlą jej zawartość musi być powtórzona jeden raz po zakończeniu, stąd powtózenie kodu.
+Zmienna pub jest globalną zmienną typu Publisher. Jest ona tworzona raz przy tworzeniu węzła związanego z usługą. Wszystkie wywołania usługi publikują za jej pomocą.\
+Wiadomość jest publikowana na końcu pętli. Jest to cały czas ta sama wiadomość, której składowe są tylko modyfikowane.\ Przy wybranym sposobie sterowania pętlą jej zawartość musi być powtórzona jeden raz po zakończeniu, stąd powtózenie kodu.
+```python
+    pose_now[0] = msg.pose.position.x
+    pose_now[1] = msg.pose.position.y
+    pose_now[2] = msg.pose.position.z
+    pose_now[3] = roll
+    pose_now[4] = pitch
+    pose_now[5] = yaw
+```
+Po zakończeniu ruchu uaktualniona zostaje postura początkowa układu, która zostanie wykorzystana do przyszłych interpolacji.
+```python
+    lock = False
+    return "%s interpolation completed" % req.mode.capitalize()
+```
+Na koniec funkcji handle zwolniony zostaje zamek, by umożliwić kolejne jej wywołania. Wypisany zostaje też komunikat o udanej interpolacji.
+```python
+def jint():
+    global lock
+    global pose_now
+    global pub
+```
+Dalej znajduje się definicja funkcji inicjalizującej węzeł związany z usługą, który wykorzystuje powyżej opisane funkcje.\
+Przy inicjalizacji obiektu tworzone są 3 opisane wcześniej zmienne globalne.\
+```python
+    lock = False
+    pose_now = [0.0]*6
+    pub = rospy.Publisher('/oint_rviz', PoseStamped, queue_size = 1)
+```
+Na początku wywołania usługi są odblokowane a postura początkowa jest zgodna z posturą układu tj. wszystkie składowe równe 0.\
+Zmienna pub zostaje zainicjalizowna jako Publisher publikujący wiadomości typu PoseStamped na temacie /oint_rviz bez możliwości kolejkowania.
+```python
+    rospy.init_node('oint')
+    s = rospy.Service('oint_control_srv', OintControl, handle)
+    print "Ready to interpolate."
+
+    rospy.spin()
+```
+Stworzony zostaje sam węzeł oint.\
+ Zainicjalizowana zostaje usługa o nazwie oint_control_srv wywołująca funkcję handle ze strukturą OintControl, opisaną w srv/OintControl.srv, jako argumentem.\
+Wypisany zostaje komunikat o gotowości usługi i program zostaje powstrzymany przed natychmiastowym wyłączeniem się.
+```python
+if __name__ == "__main__":
+    jint()
+```
+Standardowa metoda rozpoczęcia programu od funkcji jint().
