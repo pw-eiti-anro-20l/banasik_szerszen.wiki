@@ -1,5 +1,5 @@
 ## Informacje ogólne
-Poniższy projekt ma na celu zastosowania interpolacji do "upłynniania" ruchu modelu robota w programie _Rviz_ oraz prezentowania interpolacji przekształceń układu współrzędnych.
+Poniższy projekt ma na celu zastosowania interpolacji do "upłynniania" ruchu modelu robota i przekształceń układu współrzędnych w programie _Rviz_.
 ## Uruchamianie
 Po pobraniu wymaganych plików należy zainstalować pakiet korzystając z instrukcji:
 ```
