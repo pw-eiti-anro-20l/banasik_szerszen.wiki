@@ -83,3 +83,5 @@ W prypadku pierwszego kąta istnieją dwa rozwiązania: Pierwsze jest trywialne.
 	theta2_list += [-abs(acos( (r2 + a2**2 - tl**2)/(2*a2*r) )) + beta - 3.14]
 	theta2_list += [abs(acos( (r2 + a2**2 - tl**2)/(2*a2*r) )) + beta - 3.14]
 ```
+Dla drugiego kąta istnieją 4 rozwiązania. Dwa pierwsze dotyczą kąta obrotu mniejszego niż 90 stopni. Pierwsze rozwiązanie można zobrazować jako "chwyt od dołu", drugie jako "chwyt od góry". Rozwiązanie trzecie i czwatre są analogiczne z tym że zakładają ruch powyżej kąta 90 stopni.
+![image](https://user-images.githubusercontent.com/48260452/82246763-9633ed00-9945-11ea-84c4-7117ff2f609e.png)
