@@ -49,16 +49,26 @@ Funkcja callback() wykorzystuje wcześniej opisane zmienne globalne i wczytane p
 	z = data.pose.position.z
 	r2 = x**2 + y**2 + z**2
 	r = sqrt(r2)
+        ...
+        beta = abs(atan2( z,sqrt(x**2 + y**2 ) ))
 ```
-Dla skrócenia zapisu tworzone są zmienne odpowiadające 3 współrzędnym zadanej pozycji. Pzy geometrii manipulatora wygodniejszy jest opis w układzie biegunowym, więc obliczany jest promień.
+Dla skrócenia zapisu tworzone są zmienne odpowiadające 3 współrzędnym zadanej pozycji. Przy geometrii manipulatora wygodny jest opis w układzie sferycznym, więc obliczany jest promień oraz beta odpowiadające szerokości geograficznej.
+![image](https://user-images.githubusercontent.com/48260452/82226132-675a4e80-9926-11ea-950f-52e029ec100c.png)
+Nazwa została zmieniona z theta, by uniknąć konfliktu oznaczeń.
 ```
-	if r < 1.3 or r > 3:
+	if r < sqrt(a2**2 + tl**2 - 1.41*a2*tl) or r > a2+tl:
 		rospy.logerr("Point exceeded workpace")
 		return
 ```
-Założono w ramach ograniczenia że staw z końcówką roboczą nie może zgiąc się bardziej niż do $\frac{3$\pi}{4}$. Poza tym manipulator może maksymalnie się wydłużyć do sumy długości ramienia i narzędzia.\
-	$\sum_{x = a}^{b} f(x)$
+Założono w ramach ograniczenia że staw z końcówką roboczą nie może zgiąc się bardziej niż do 3/4 pi. Poza tym manipulator może maksymalnie się wydłużyć do sumy długości ramienia i narzędzia.\
 \
 Te ograniczenia przestrzeni roboczej można łatwo zapisać w układzie biegunowym. Przy wyjściu poza przestrzeń roboczą wypisywany jest błąd i nie jest publikowane żadne położenie stawów, więc ramię stoi w miejscu.\
 \
-Nie blokuje się tutaj sięgnięcia manipulatora "pod podłogę" ponieważ nie jest oczywiste jak miałby być on zastosowany.
+Nie blokuje się tutaj sięgnięcia manipulatora "pod podłogę", ponieważ nie jest oczywiste jak miałby być on zastosowany.\
+Wszystkie te ograniczenia można sprowadzić do prostego warunku na promień.
+```python
+	theta1_list = []
+	theta2_list = []
+	theta3_list = []
+```
+Ponieważ w kinematyce odwrotnej pojawia się wiele rozwiązań, dla każdego z 3 stawów zostanie stworzona lista kątów umożliwiających osiągnięcie zadanego położenia.
