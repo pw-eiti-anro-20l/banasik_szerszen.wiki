@@ -127,3 +127,29 @@ Flaga 1 sygnalizuje czy staw 2 powinien wykorzystywać zestaw kątów powyżej 9
 			theta2 = theta2_list[3]
 			flag2 = True
 ```
+Wybierany jest kąt bliższy obecnej orientacji stawu. Flaga 2 informuje trzeci staw jak się ustawić.
+```python
+	if flag2:
+		theta3 = theta3_list[1]
+	else:
+		theta3 = theta3_list[0]
+```
+```python
+	if abs(x) < 0.01 and abs(y) < 0.01:
+		theta1 = theta_now[0]
+		theta2 = theta_now[1]
+		theta3 = theta_now[2]
+```
+Wprowadzono zabezpieczenie przed gwałtownymi ruchami jakie występowały przy położeniach bliskich pionowi.
+```python
+	theta_now = [theta1, theta2, theta3]
+```
+Położenie początkowe jest aktualizowane do przyszłego zadania.
+```python
+	msg = JointState()
+	msg.name = ['joint1', 'joint2', 'joint3']
+	msg.header.stamp = rospy.get_rostime()
+	msg.position = theta_now
+	pub.publish(msg)
+```
+Wiadomość z nowymi kątami stawów jest publikowana.
