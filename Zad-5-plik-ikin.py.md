@@ -57,6 +57,7 @@ Dla skrócenia zapisu tworzone są zmienne odpowiadające 3 współrzędnym zada
 		return
 ```
 Założono w ramach ograniczenia że staw z końcówką roboczą nie może zgiąc się bardziej niż do $\frac{3$\pi}{4}$. Poza tym manipulator może maksymalnie się wydłużyć do sumy długości ramienia i narzędzia.\
+	$\sum_{x = a}^{b} f(x)$
 \
 Te ograniczenia przestrzeni roboczej można łatwo zapisać w układzie biegunowym. Przy wyjściu poza przestrzeń roboczą wypisywany jest błąd i nie jest publikowane żadne położenie stawów, więc ramię stoi w miejscu.\
 \
