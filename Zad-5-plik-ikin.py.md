@@ -83,5 +83,19 @@ W prypadku pierwszego kąta istnieją dwa rozwiązania: Pierwsze jest trywialne.
 	theta2_list += [-abs(acos( (r2 + a2**2 - tl**2)/(2*a2*r) )) + beta - 3.14]
 	theta2_list += [abs(acos( (r2 + a2**2 - tl**2)/(2*a2*r) )) + beta - 3.14]
 ```
-Dla drugiego kąta istnieją 4 rozwiązania. Dwa pierwsze dotyczą kąta obrotu mniejszego niż 90 stopni. Pierwsze rozwiązanie można zobrazować jako "chwyt od dołu", drugie jako "chwyt od góry". Rozwiązanie trzecie i czwatre są analogiczne z tym że zakładają ruch powyżej kąta 90 stopni.
+Dla drugiego kąta istnieją 4 rozwiązania. Dwa pierwsze dotyczą kąta obrotu mniejszego niż 90 stopni. Pierwsze rozwiązanie można zobrazować jako "chwyt od dołu", drugie jako "chwyt od góry". Rozwiązanie trzecie i czwatre są analogiczne z tym że zakładają ruch powyżej kąta 90 stopni.\
+Wartości kątów zostały obliczone z twierdzenia cosinusów. Wartość kąta jest definiowana przez promień we współrzędnych sferycznych.\
 ![image](https://user-images.githubusercontent.com/48260452/82246763-9633ed00-9945-11ea-84c4-7117ff2f609e.png)
+```python
+	theta3_list += [acos( (r2 - a2**2 - tl**2)/(2*a2*tl) )]
+	theta3_list += [-acos( (r2 - a2**2 - tl**2)/(2*a2*tl) )]
+```
+Dla trzeciego kąta istnieją 2 rozwiązana związane z tym czy drugi staw wymusza łapanie "od góry" czy "dołu". Wartość kąta jest definiowana przez promień we współrzędnych sferycznych.
+```python
+	if abs(theta1_list[0] - theta_now[0]) > 6:
+		theta1 = theta1_list[0]
+		flag1 = True
+	elif abs(theta1_list[1] - theta_now[0]) > 6:
+		theta1 = theta1_list[1]
+		flag1 = False
+```
