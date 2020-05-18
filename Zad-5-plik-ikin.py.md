@@ -99,3 +99,31 @@ Dla trzeciego kąta istnieją 2 rozwiązana związane z tym czy drugi staw wymus
 		theta1 = theta1_list[1]
 		flag1 = False
 ```
+Pierwsze dwa warunki logiczne zabezpieczają przed błędem przy przejściu przez ujemną część osi x, gdzie wymuszamy skok z kąta 3.14 do -3.14, który nie jest możliwe przy poniższych warunkach.
+```python
+	elif abs(theta1_list[0] - theta_now[0]) < abs(theta1_list[1] - theta_now[0]):
+		theta1 = theta1_list[0]
+		flag1 = True
+	else:
+		theta1 = theta1_list[1]
+		flag1 = False
+```
+Sprawdzane jest które z 2 rozwiązań jest bliżej obecnej pozycji i to jest wybierane.\
+Flaga 1 sygnalizuje czy staw 2 powinien wykorzystywać zestaw kątów powyżej 90 stopni.
+```python
+	if flag1:
+		if abs(theta2_list[0] - theta_now[1] + 0.01) < abs(theta2_list[1] - theta_now[1]):
+			theta2 = theta2_list[0]
+			flag2 = True
+		else:
+			theta2 = theta2_list[1]
+			flag2 = False
+
+	else:
+		if abs(theta2_list[2] - theta_now[1]) < abs(theta2_list[3] - theta_now[1]):
+			theta2 = theta2_list[2]
+			flag2 = False
+		else:
+			theta2 = theta2_list[3]
+			flag2 = True
+```
