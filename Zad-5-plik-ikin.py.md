@@ -62,7 +62,7 @@ Nazwa została zmieniona z theta na beta, by uniknąć konfliktu oznaczeń.
 ```
 Założono w ramach ograniczenia że staw z końcówką roboczą nie może zgiąc się bardziej niż do 3/4 pi. Poza tym manipulator może maksymalnie się wydłużyć do sumy długości ramienia i narzędzia.\
 \
-Te ograniczenia przestrzeni roboczej można łatwo zapisać w układzie biegunowym. Przy wyjściu poza przestrzeń roboczą wypisywany jest błąd i nie jest publikowane żadne położenie stawów, więc ramię stoi w miejscu.\
+Przy wyjściu poza przestrzeń roboczą wypisywany jest błąd i nie jest publikowane żadne położenie stawów, więc ramię stoi w miejscu.\
 \
 Nie blokuje się tutaj sięgnięcia manipulatora "pod podłogę", ponieważ nie jest oczywiste jak miałby być on zastosowany.\
 Wszystkie te ograniczenia można sprowadzić do prostego warunku na promień.
