@@ -56,7 +56,7 @@ Dla skrócenia zapisu tworzone są zmienne odpowiadające 3 współrzędnym zada
 		rospy.logerr("Point exceeded workpace")
 		return
 ```
-Założono w ramach ograniczenia że staw z końcówką roboczą nie może zgiąc się bardziej niż do $\frac{3$\Pi$}{4}$. Poza tym manipulator może maksymalnie się wydłużyć do sumy długości ramienia i narzędzia.\
+Założono w ramach ograniczenia że staw z końcówką roboczą nie może zgiąc się bardziej niż do $\frac{3$\pi}{4}. Poza tym manipulator może maksymalnie się wydłużyć do sumy długości ramienia i narzędzia.\
 \
 Te ograniczenia przestrzeni roboczej można łatwo zapisać w układzie biegunowym. Przy wyjściu poza przestrzeń roboczą wypisywany jest błąd i nie jest publikowane żadne położenie stawów, więc ramię stoi w miejscu.\
 \
