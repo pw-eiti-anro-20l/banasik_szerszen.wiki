@@ -1,7 +1,6 @@
 Jest to skrypt związany z węzłem o tej samej nazwie. Jego zadaniem jest obliczanie kątów obrotu 3 stawów manipulatora na podstawie kątów przed ruchem i docelowego położenia końcówki roboczej.\
 \
 Najpierw zostanie omówiona funkcja inicjująca węzeł:\
-\
 ```python
 def ikin():
 	global theta_now
@@ -11,9 +10,7 @@ def ikin():
 	pub = rospy.Publisher('/joint_states', JointState, queue_size = 1)
 	rospy.init_node('ikin')
 ```
-\
 Program korzysta z 2 zmiennych globalnych. Zmienna theta_now symbolizuje kąty stawów przed ruchem. Przy tworzeniu węzła zakłada się zerowe kąty początkowe. Zmienna pub to publisher który będzie wykorzystany przy publikowaniu obliczonych kątów.\
-\
 ```python
 	if rospy.has_param('tool_length'):
 		tool_length = rospy.get_param('tool_length')
@@ -27,16 +24,13 @@ Program korzysta z 2 zmiennych globalnych. Zmienna theta_now symbolizuje kąty s
 		print >> sys.stderr, "Failed reading parameters!"
 		sys.exit(1)
 ```
-\
 Długości ramienia oraz końcówki manipulatora są wczytywane z serwera paremtrów. Sprawdzane jest czy parametry istnieją. Długość ramienia manipulatora w notacji xyzrpy przyjętej w poprzednich zadaniach to x3.\
-\
 ```python
 	rospy.Subscriber('/oint_rviz_pose', PoseStamped, callback, (tool_length, a2) )
 	print "Ready for inverse kinematics task!"
 
 	rospy.spin()
 ```
-\
 Węzeł słucha tematu z któego bierze zadane położenie końcówki. Gotowość inicjalizacji węzła sygnalizuje komunikat na terminalu. Polecenie spin() sprawia że program działa aż do ręcznego zabicia.\
 \
 Zawsze gdy na słuchanym temacie pojawi się wiadomość wywoływana jest funkcja callback()
