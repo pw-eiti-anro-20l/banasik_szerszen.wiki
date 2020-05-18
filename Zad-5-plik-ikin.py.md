@@ -54,7 +54,7 @@ Funkcja callback() wykorzystuje wcześniej opisane zmienne globalne i wczytane p
 ```
 Dla skrócenia zapisu tworzone są zmienne odpowiadające 3 współrzędnym zadanej pozycji. Przy geometrii manipulatora wygodny jest opis w układzie sferycznym, więc obliczany jest promień oraz beta odpowiadające szerokości geograficznej.
 ![image](https://user-images.githubusercontent.com/48260452/82226132-675a4e80-9926-11ea-950f-52e029ec100c.png)
-Nazwa została zmieniona z theta, by uniknąć konfliktu oznaczeń.
+Nazwa została zmieniona z theta na beta, by uniknąć konfliktu oznaczeń.
 ```
 	if r < sqrt(a2**2 + tl**2 - 1.41*a2*tl) or r > a2+tl:
 		rospy.logerr("Point exceeded workpace")
@@ -72,3 +72,15 @@ Wszystkie te ograniczenia można sprowadzić do prostego warunku na promień.
 	theta3_list = []
 ```
 Ponieważ w kinematyce odwrotnej pojawia się wiele rozwiązań, dla każdego z 3 stawów zostanie stworzona lista kątów umożliwiających osiągnięcie zadanego położenia.
+```python
+	theta1_list += [atan2(y,x)]
+	theta1_list += [atan2(y,x) + 3.14]
+```
+W prypadku pierwszego kąta istnieją dwa rozwiązania: Pierwsze jest trywialne. Drugie jest skierowane w przeciwną stronę niż położenie docelowe i zakłada obrót drugiego stawu większy niż 90 stopni.
+![image](https://user-images.githubusercontent.com/48260452/82227903-aee1da00-9928-11ea-9271-d3c26b714005.png)
+```python
+	theta2_list += [abs(acos( (r2 + a2**2 - tl**2)/(2*a2*r) )) - beta]
+	theta2_list += [-abs(acos( (r2 + a2**2 - tl**2)/(2*a2*r) )) - beta]
+	theta2_list += [-abs(acos( (r2 + a2**2 - tl**2)/(2*a2*r) )) + beta - 3.14]
+	theta2_list += [abs(acos( (r2 + a2**2 - tl**2)/(2*a2*r) )) + beta - 3.14]
+```
