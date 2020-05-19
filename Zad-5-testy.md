@@ -26,7 +26,7 @@ Sprawdzono działanie zabezpieczeń związanych z wychodzeniem poza zasięg rami
 ![zakresWew](https://user-images.githubusercontent.com/48260452/82283985-2a2ea480-9998-11ea-8d47-35a347e330c8.png)
 ![pozaZakres](https://user-images.githubusercontent.com/48260452/82283972-269b1d80-9998-11ea-819d-79835fde1163.png)
 \
-Zarówno przy zbyt małej jak i zbyt dużej odległości położenia zadanego program przestaje obliczać kolejne położenia co oznacza zatrzymanie robota na granicy zasięgu. Kkomunikat o błędzie jest prawidłowo logowany.\
+Zarówno przy zbyt małej jak i zbyt dużej odległości położenia zadanego program przestaje obliczać kolejne położenia co oznacza zatrzymanie robota na granicy zasięgu. Komunikat o błędzie jest prawidłowo logowany.\
 Następnie spróbowano dokonać ruchu po elipsie:\
 \
 ![elipsa](https://user-images.githubusercontent.com/48260452/82283970-2569f080-9998-11ea-94bc-3fb33f71a4fc.png)
@@ -39,8 +39,9 @@ Zadano ruch po prostokącie:\
 ![prostokat](https://user-images.githubusercontent.com/48260452/82283977-27cc4a80-9998-11ea-8258-eddf4f11ff22.png)
 \
 Ruch po prostokącie został wykonany prawidłowo. Parametry prostokąta zgadzają się z zadanymi.\
+Ramię prawidłowo znajudje najbliższy wirzcho
 Następnie spróbowano dokonać 3 obrotów:\
 \
-![wiele obrotow](https://user-images.githubusercontent.com/48260452/82283984-29960e00-9998-11ea-8a40-5fbfe90d1f3e.png)
+![wiele obrotow](https://user-images.githubusercontent.com/48260452/82283984-29960e00-9998-11ea-8a40-5fbfe90d1f3e.png)\
 \
 Wykonane zostały dokładnie 3 obroty. Przebiegi kątów stawów są ciągłe.
