@@ -1,5 +1,5 @@
 ## Informacje ogólne
-
+Poniższy projekt ma na celu zastosowania zadania kinematyki odwrotnej do obliczenia kątów obrotu stawów robota, w celu osiągnięcia zadanych położeń końcówki robota. Wyniki pracy systemu są wizualizowane w programie _Rviz_.
 ## Uruchamianie
 Po pobraniu wymaganych plików należy zainstalować pakiet korzystając z instrukcji:
 ```
@@ -13,7 +13,7 @@ Pozostałe elementy możemy uruchamiać osobno, bądź skorzystać z przygotowan
 ```
 $ roslaunch zad5 sys.launch
 ```
-W przypadku osobnego uruchamiania elementów systemu należy skorzystać z poniższych komend:\
+W przypadku osobnego uruchamiania elementów systemu należy skorzystać z poniższych komend:
 * węzeł oint:
 ```
 $ rosrun zad5 oint.py
