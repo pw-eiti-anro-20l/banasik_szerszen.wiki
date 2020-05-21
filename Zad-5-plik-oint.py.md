@@ -522,3 +522,148 @@ lock = False
 
 return msg
 ```
+### Funkcja _move_to_elipse(a, b, z)_
+a - półoś elipsy w osi OX,\
+b - półoś elipsy w osi OY,\
+z - wysokość na jakiej położona jest elipsa.
+
+Funkcja oblicza najbliższy punkt zadanej elipsy położony najbliżej obecnego położenia interpolowanego punktu, zapisanego w zmiennej globalnej.
+```python
+global pose_now
+
+t_start = atan2( pose_now[1] * a, pose_now[0] * b )
+
+x = a * cos(t_start)
+y = b * sin(t_start)
+```
+Następnie wywołuje funkcję interpolacji aby przesunąć punkt na elipsę. W tym celu tworzony jest obiekt typu OintControl.
+```python
+req = OintControl()
+
+req.mode = 'linear'
+req.x = x
+req.y = y
+req.z = z
+req.roll = pose_now[3]
+req.pitch = pose_now[4]
+req.yaw = pose_now[5]
+req.time = 3.0
+
+oint_control(req)
+```
+Następnie funkcja zwraca początkowe położenie punktu w postaci wartości parametru _t_.
+```python
+return t_start
+```
+### Funkcja _eliptic_cycle(a, b, t_start, t, time_period)
+a - półoś elipsy w osi OX,\
+b - półoś elipsy w osi OY,\
+t_start - początkowa wartość parametru _t_,\
+t - obecna chwila czasu,\
+time_period - okres jednego obiegu punktu po elipsie.
+
+Funkcja wyznacza położenie (x,y) punktu dla podanych parametrów ruchu, dla danej chwili czasu.
+```python
+x = a*cos(t_start + 6.28*(t/time_period))
+y = b*sin(t_start + 6.28*(t/time_period))
+return [x,y]
+```
+### Funkcja _distance(point)_
+point - punkt do którego mierzona jest odległość, jako obiekt typu Point2D
+
+Funkcja oblicza odległość między obecnym położeniem interpolowanego punktu, a danym punktem.
+```python
+global pose_now
+
+x_now = pose_now[0]
+y_now = pose_now[1]
+
+return sqrt( (point.x-x_now)**2 + (point.y-y_now)**2 )
+```
+### Funkcja _oint_cyclic(req)_
+req - obiekt typu OintCyclic, zawierający informacje dotyczące interpolacji.
+
+Funkcja korzysta z globalnych zmiennych aby unikać ich ponownych inicjalizacji.
+```python
+global pose_now
+global pub_pose
+global pub_path
+```
+Następnie sprawdzana jest poprawność wprowadzonego okresu wykonania cykli. W razie wprowadzenie niewłaściwej wartości, generowany jest komunikat błędu, a interpolacja jest przerywana.
+```python
+if not req.cycle_time > 0.0:
+	print >> stderr, "Received invalid cycle time value: %s" % req.cycle_time
+	return "Passed invalid cycle time value: %s. Expected positive float64. Service interrupted!" % req.cycle_time
+```
+Następnie program wybiera odpowiedni tryb pracy. Jeśli podany rodzaj cyklu jest nierozpoznany, to generowany jest komunikat błędu, a interpolacja jest przerywana.
+```python
+if req.mode == 'eliptic':
+	...
+elif req.mode == 'rectangular':
+	...
+else:
+	print >> stderr, "Received undefined type of cycle: %s" % req.mode.capitalize()
+	return "Undefined cycle: %s. Service interrupted! " % req.mode.capitalize()
+```
+Jeżeli wybrano cykl eliptyczny, to funkcja wykonuje kroki analogiczne, jak funkcja _oint_control_. Jedyne różnice polegają na:
+* rozpoczęciu pracy od przesunięcia punktu do położenia początkowego:
+```python
+t_start = move_to_elipse(req.a, req.b, req.z)
+```
+* wielokrotnym wykonywaniu przejścia przez pętlę interpolacji:
+```python
+i = 0
+while i < req.cycle_count:
+	...
+	i = i+1
+```
+* wykorzystaniu innych funkcji obliczających położenia punktu:
+```python
+msg.header.stamp = rospy.get_rostime()
+
+position = eliptic_cycle(req.a, req.b, t_start, t, req.cycle_time)
+
+msg.pose.position.x = position[0]
+msg.pose.position.y = position[1]
+msg.pose.position.z = req.z
+
+rot = Rotation.RPY(pose_now[3],pose_now[4],pose_now[5])
+quat = rot.GetQuaternion()
+
+msg.pose.orientation.x = quat[0]
+msg.pose.orientation.y = quat[1]
+msg.pose.orientation.z = quat[2]
+msg.pose.orientation.w = quat[3]
+
+pub_pose.publish(msg)
+
+path.header.stamp = msg.header.stamp
+path.poses.append(copy.deepcopy(msg))
+
+pub_path.publish(path)
+```
+Jeżeli wybrano tryb prostokątny, to funkcja wykorzystuje funkcję interpolacji oint_control_.Na początku tworzona jest tablica wierzchołków.
+```python
+vertex = [Point2D(req.a/2,req.b/2),Point2D(-req.a/2,req.b/2),Point2D(-req.a/2,-req.b/2),Point2D(req.a/2,-req.b/2),]
+```
+Następnie tablica ta 
+### Funkcja _oint_cyclic_handle(req)_
+req - obiekt typu OintCyclic, zawierający informacje dotyczące interpolacji.
+
+Funkcja służy opakowaniu właściwej funkcji interpolującej w kontrolę wątków, blokującą jednoczesną obsługę wielu wywołań serwisu.\
+W tym celu wprowadzona została globalny zamek.
+```python
+global lock
+```
+Następnie program sprawdza czy zamek jest otwarty. Jeśli tak, to kontynuuje pracę, a w przeciwnym wypadku czeka na jego otwarcie. Po przejściu przez ten segment programu zamyka zamek i wywołuje funkcję interpolacji. Po zakończeniu obliczeń otwiera zamek i kończy pracę.
+```python
+while lock == True:
+	sleep(1)
+lock = True
+
+msg = oint_cyclic(req)
+
+lock = False
+
+return msg
+```
