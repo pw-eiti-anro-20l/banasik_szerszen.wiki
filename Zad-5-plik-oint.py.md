@@ -646,7 +646,64 @@ Jeżeli wybrano tryb prostokątny, to funkcja wykorzystuje funkcję interpolacji
 ```python
 vertex = [Point2D(req.a/2,req.b/2),Point2D(-req.a/2,req.b/2),Point2D(-req.a/2,-req.b/2),Point2D(req.a/2,-req.b/2),]
 ```
-Następnie tablica ta 
+Następnie tworzymy pochodną tablicę odległości, którą wykorzystujemy do wyznaczenia wierzchołka startowego.
+```python
+distances = []
+for point in vertex:
+	distances.append(distance(point))
+
+k_start = distances.index(min(distances))
+```
+Ostatnim krokiem przed rozpoczęciem interpolacji jest obliczenie czasów przejścia pomiędzy wierzchołkami.
+```python
+time_A = req.cycle_time*(req.a/(2*req.a+2*req.b))
+time_B = req.cycle_time*(req.b/(2*req.a+2*req.b))
+```
+Początkowo interpolujemy ruch punktu do wierzchołka startowego.
+```python
+request = OintControl()
+request.mode = 'linear'
+request.x = vertex[k_start].x
+request.y = vertex[k_start].y
+request.z = req.z
+request.roll = pose_now[3]
+request.pitch = pose_now[4]
+request.yaw = pose_now[5]
+request.time = 3
+
+oint_control(request)
+```
+Następnie w pętli wykonyjemy ruchy do poszczególnych wierzchołków kwadratu, do wykonania zadanej liczby okrążeń. Uzupełniając pola obiektu wywołania wybieramy odpowiednie czasy przejścia, w zależności od parametru _k_.
+```python
+k = (k_start+1)%4
+
+i = 0
+while i < req.cycle_count:
+	request = OintControl()
+	request.mode = 'linear'
+	request.x = vertex[k].x
+	request.y = vertex[k].y
+	request.z = req.z
+	request.roll = pose_now[3]
+	request.pitch = pose_now[4]
+	request.yaw = pose_now[5]
+	
+	if k % 2 == 0:
+		request.time = time_B
+	else:
+		request.time = time_A
+
+	oint_control(request)
+
+	if k == k_start:
+		i = i+1
+
+	k = (k+1)%4
+```
+Funkcja kończy pracę wysyłając komunikat prawidłowego ukończenia interpolacji.
+```python
+return "%s cycle completed" % req.mode.capitalize()
+```
 ### Funkcja _oint_cyclic_handle(req)_
 req - obiekt typu OintCyclic, zawierający informacje dotyczące interpolacji.
 
@@ -667,3 +724,4 @@ lock = False
 
 return msg
 ```
+### Funkcja
