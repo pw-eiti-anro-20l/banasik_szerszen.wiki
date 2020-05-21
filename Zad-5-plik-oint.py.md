@@ -724,4 +724,29 @@ lock = False
 
 return msg
 ```
-### Funkcja
+### Funkcja _oint()_
+Funkcja wykonuje wszystkie operacje umożliwiające rozpoczęcie obsługi serwisów oint_control_srv oraz oint__cyclic_srv. Na początek następuje definicja i inicjalizacja zmiennych globalnych.
+```python
+global lock
+global pose_now
+global pub_pose
+global pub_path
+
+lock = True
+pose_now = [3.0] + [0.0]*5
+pub_pose = rospy.Publisher('/oint_rviz_pose', PoseStamped, queue_size = 1)
+pub_path = rospy.Publisher('/oint_rviz_path', Path, queue_size = 10)
+```
+Następnie następuje inicjalizacja węzła _oint_.
+```python
+rospy.init_node('oint')
+```
+Na koniec utworzone są serwisy _oint_control_srv_ i _oint_cyclic_srv_, co jest sygnalizowane komunikatem gotowości i odblokowaniem zamka. Funkcja jest powstrzymywana przed zakończeniem pracy funkcją _spin()_.
+```python
+s1 = rospy.Service('oint_control_srv', OintControl, oint_control_handle)
+s2 = rospy.Service('oint_cyclic_srv', OintCyclic, oint_cyclic_handle)
+print "Ready to interpolate."
+lock = False
+
+rospy.spin()
+```
